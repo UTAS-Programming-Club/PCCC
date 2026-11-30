@@ -26,7 +26,7 @@ static const char *cli_describe_err(const cli_errtype_t code) {
 		case MISSING_OPERAND: return "missing operand for option '%s'";
 		case INVALID_OPERAND: return "invalid operand '%2$s' for option '%1$s'";
 		default: return "ice: undocumented cli error type";
-	};
+	}
 }
 
 static void cli_report_error(const cli_errinfo_t error, bool fatal) {
@@ -62,7 +62,7 @@ parse_cstd(struct cli_t *dst, const char *const arg, const char *const value) {
 			false
 		);
 		return;
-	};
+	}
 	dst->cstd = result;
 }
 
@@ -79,31 +79,31 @@ struct cli_t cli_parse(const int argc, const char *argv[static argc + 1]) {
 			true
 		);
 		_exit(1);
-	};
+	}
 	bool seen_double_dash = false;
 	while (argv != NULL) {
 		const char *const arg = *argv++;
-		if (arg == NULL) { break; };
+		if (arg == NULL) { break; }
 		if (seen_double_dash) {
 			// Handle as operand
 			continue;
-		};
+		}
 		if (*arg != '-') {
 			// Handle as operand
 			continue;
-		};
+		}
 		if (strncmp(arg, "-std=", 5) == 0) {
 			const char *const value = arg + 5;
 			if (*value == 'c') {
 				dst.pedantic_gnu = true;
 				parse_cstd(&dst, arg, value + 1);
 				continue;
-			};
+			}
 			if (strncmp(value, "gnu", 3) == 0) {
 				dst.pedantic_gnu = false;
 				parse_cstd(&dst, arg, value + 3);
 				continue;
-			};
+			}
 			cli_report_error(
 				(cli_errinfo_t) { .arg = arg,
 								  .value = value,
@@ -112,7 +112,7 @@ struct cli_t cli_parse(const int argc, const char *argv[static argc + 1]) {
 				false
 			);
 			continue;
-		};
+		}
 		if (strncmp(arg, "-O", 2) == 0) {
 			char value = *(arg + 2);
 			switch (value) {
@@ -143,13 +143,12 @@ struct cli_t cli_parse(const int argc, const char *argv[static argc + 1]) {
 					continue;
 			}
 
-			// NOTE: if we decide to implement Ofast that *must* continue past this check
 			// NOTE: since we're being strict, we can and should do this
-			if (value != '\0' && !(++value))
+			if (value != '\0' && *(arg + 3))
 				cli_report_error(
 					(cli_errinfo_t) {
 						.arg = arg,
-						.value = arg + 3,
+						.value = arg + 2,
 						.errcode = INVALID_OPERAND
 					},
 					false
