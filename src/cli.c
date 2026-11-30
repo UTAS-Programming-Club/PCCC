@@ -158,7 +158,7 @@ struct cli_t cli_parse(const int argc, const char *argv[static argc + 1]) {
 			}
 
 			// NOTE: since we're being strict, we can and should do this
-			if (value != '\0' && *(arg + 3)) {
+			if (value != '\0' && *(arg + 3) != '\0') {
 				cli_report_error(
 						(cli_errinfo_t) {
 								.arg = arg,
