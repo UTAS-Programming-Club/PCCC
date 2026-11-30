@@ -115,41 +115,49 @@ struct cli_t cli_parse(const int argc, const char *argv[static argc + 1]) {
 		};
 		if (strncmp(arg, "-O", 2) == 0) {
 			char value = *(arg + 2);
-			if (value == '=') { value = *(arg + 3); };
 			switch (value) {
 				case '\0': [[fallthrough]];
-				case '0': {
+				case '0':
 					dst.opt = NONE;
 					break;
-				};
-				case '1': {
+				case '1':
 					dst.opt = MINIMAL;
 					break;
-				};
-				case '2': {
+				case '2':
 					dst.opt = MODERATE;
 					break;
-				};
-				case '3': {
+				case '3':
 					dst.opt = MAXIMUM;
 					break;
-				};
-				case 's': {
+				case 's':
 					dst.opt = SIZE;
 					break;
-				};
-				default: {
+				default:
 					cli_report_error(
 						(cli_errinfo_t) { .arg = arg,
 										  .value = arg + 2,
 										  .errcode = INVALID_OPERAND },
 						false
 					);
+					// try next arg (non-fatal error)
 					continue;
-				};
-			};
+			}
+
+			// NOTE: if we decide to implement Ofast that *must* continue past this check
+			// NOTE: since we're being strict, we can and should do this
+			if (value != '\0' && !(++value))
+				cli_report_error(
+					(cli_errinfo_t) {
+						.arg = arg,
+						.value = arg + 3,
+						.errcode = INVALID_OPERAND
+					},
+					false
+				);
+
+			// next arg
 			continue;
-		};
-	};
+		}
+	}
 	return dst;
 }
