@@ -68,3 +68,11 @@ FixNamespaceComments: true
 AccessModifierOffset: -4
 SeparateDefinitionBlocks: Always
 SortUsingDeclarations: LexicographicNumeric
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceBeforeSquareBrackets: false
+SpaceInEmptyBraces: Never
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: false
+BreakFunctionDeclarationParameters: false
+BreakFunctionDefinitionParameters: false
+AlignAfterOpenBracket: false
