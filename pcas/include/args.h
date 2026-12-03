@@ -18,16 +18,18 @@ typedef struct Options {
 typedef enum ArgError {
 	A_OK,
 	A_NONFATAL,
-	A_FATAL
+	A_FATAL,
 } t_aerr;
 
 t_aerr
 parse_args(const int argv, const char *const argc[const static argv + 1]);
 
-static options_t options = (options_t) { .output = "",
+static options_t options = (options_t) {
+	.output = "",
 	.log = nullptr,
 	.keep_all = false,
-	.only_preprocess = false };
+	.only_preprocess = false,
+};
 
 #endif
 

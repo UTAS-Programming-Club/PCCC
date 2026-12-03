@@ -4,6 +4,6 @@ error_t begin_assembler(const options_t *opt) {
 	return EC_OK;
 }
 
-const char *as_error_to_char(error_t err) {
+const char *asm_error_to_str(error_t err) {
 	return "unknown error";
 }

@@ -6,10 +6,8 @@ int main(const int argv, const char *const argc[const static argv + 1]) {
 	switch (errcode) {
 		case A_NONFATAL:
 			return 0;
-			break;
 		case A_FATAL:
 			return -1;
-			break;
 		case A_OK:
 			break;
 	}

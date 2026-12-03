@@ -9,10 +9,10 @@
 
 typedef enum ErrorCode {
 	EC_OK = 0,
-	EC_UNKNOWN
+	EC_UNKNOWN,
 } error_t;
 
 error_t begin_assembler(const options_t *opt);
-const char *as_error_to_char(error_t err);
+const char *asm_error_to_str(error_t err);
 
 #endif
