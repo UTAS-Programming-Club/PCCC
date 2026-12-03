@@ -33,7 +33,7 @@ const char *vers_text = "PCAS version " VERSION;
 #include <stdio.h>
 #include <string.h>
 
-t_aerr arg_string(
+aerr_t arg_string(
 		const char *s,
 		int *opt_offset,
 		const int argv,
@@ -67,7 +67,7 @@ t_aerr arg_string(
 	return A_OK;
 }
 
-t_aerr parse_args(
+aerr_t parse_args(
 		const int argv,
 		const char *const argc[const static argv + 1]
 ) {
@@ -103,13 +103,13 @@ t_aerr parse_args(
 					options.only_preprocess = true;
 					break;
 				case 'l': {
-					t_aerr err_chk = arg_string(options.log, &opt_offset, argv, argc);
+					aerr_t err_chk = arg_string(options.log, &opt_offset, argv, argc);
 					if (err_chk != A_OK) {
 						return err_chk;
 					}
 				} break;
 				case 'o': {
-					t_aerr err_chk = arg_string(options.output, &opt_offset, argv, argc);
+					aerr_t err_chk = arg_string(options.output, &opt_offset, argv, argc);
 					if (err_chk != A_OK) {
 						return err_chk;
 					}

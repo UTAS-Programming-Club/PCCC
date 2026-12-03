@@ -19,9 +19,9 @@ typedef enum ArgError {
 	A_OK,
 	A_NONFATAL,
 	A_FATAL,
-} t_aerr;
+} aerr_t;
 
-t_aerr
+aerr_t
 parse_args(const int argv, const char *const argc[const static argv + 1]);
 
 static options_t options = (options_t) {
