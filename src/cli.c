@@ -1,4 +1,5 @@
 #include "cli.h"
+#include "ice.h"
 #include "tuple.h"
 
 #include <stdio.h>
@@ -33,7 +34,7 @@ const char *cli_describe_err(const cli_errtype_t code) {
 		case UNRECOGNISED_OPTION:
 			return "unrecognised option '-%s'";
 		default:
-			return "ice: undocumented cli error type";
+			report_ice("undocumented cli error type", STAGE_PARSE);
 	}
 }
 

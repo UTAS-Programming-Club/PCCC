@@ -19,7 +19,10 @@ rm -rf build && mkdir build
 
 "$CC" -Wall -Wextra -Wpedantic -Wmissing-field-initializers \
 	-std=c23 -g -Iinclude ${CFLAGS:-} \
-	src/compiler.c src/cli.c src/tuple.c src/cpp/feature_detection.c \
+	src/ice.c \
+	src/compiler.c src/cli.c src/tuple.c \
+	src/cpp/feature_detection.c \
+	src/type.c src/arch/common.c \
 	-o build/pccc
 
 ln -s pccc build/cc
