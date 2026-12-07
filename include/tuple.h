@@ -233,16 +233,6 @@ typedef struct Tuple {
 } tuple_t;
 
 tuple_t tuple_native(void);
-inline
-architecture_t tuple_arch_native(void);
-inline
-vendor_t tuple_vendor_native(void);
-inline
-operating_system_t tuple_os_native(void);
-inline
-environment_t tuple_env_native(void);
-inline
-bool tuple_is_be_native(void);
 
 bool tuple_parse(tuple_t *dst, const char *str);
 bool tuple_parse_gcc_progname(

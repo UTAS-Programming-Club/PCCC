@@ -3,7 +3,7 @@
 
 #define tydup_ice(desc) report_ice("[_Atomic tydup]: " desc, STAGE_SEMANTIC_ANALYSIS)
 
-type_t type_dup_atomic(type_t *src) {
+type_t type_dup_atomic(const type_t *const src) {
 	switch (src->kind) {
 		case TY_KIND_VOID:
 			tydup_ice("invalid type kind 'void'");

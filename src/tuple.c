@@ -637,28 +637,17 @@ bool tuple_parse_gcc_progname(
 	return true;
 }
 
-// FIXME: Mostly a stub.
-tuple_t tuple_native(void) {
-	return (tuple_t) {
-		.arch = tuple_arch_native(),
-		.vendor = tuple_vendor_native(),
-		.os = tuple_os_native(),
-		.env = tuple_env_native(),
-		.is_be = tuple_is_be_native(),
-	};
-}
-
-inline
+static inline
 architecture_t tuple_arch_native(void) {
 	return ARCH_X86_64;
 }
 
-inline
+static inline
 vendor_t tuple_vendor_native(void) {
 	return VENDOR_PC;
 }
 
-inline
+static inline
 operating_system_t tuple_os_native(void) {
 #if defined(__linux__) || defined(__linux)
 	return OS_LINUX;
@@ -670,7 +659,7 @@ operating_system_t tuple_os_native(void) {
 #endif
 }
 
-inline
+static inline
 environment_t tuple_env_native(void) {
 #ifdef __GLIBC__
 	return ENV_GNU;
@@ -681,11 +670,22 @@ environment_t tuple_env_native(void) {
 #endif
 }
 
-inline
+static inline
 bool tuple_is_be_native(void) {
 #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
 	return false;
 #else
 	return true;
 #endif
+}
+
+// FIXME: Mostly a stub.
+tuple_t tuple_native(void) {
+	return (tuple_t) {
+		.arch = tuple_arch_native(),
+		.vendor = tuple_vendor_native(),
+		.os = tuple_os_native(),
+		.env = tuple_env_native(),
+		.is_be = tuple_is_be_native(),
+	};
 }

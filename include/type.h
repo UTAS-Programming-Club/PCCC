@@ -2,16 +2,25 @@
 #define TYPE_H
 
 #include <stddef.h>
+#include <stdint.h>
+
+typedef struct PtrType {
+	const struct Type *const pointee;
+
+	const enum {
+		PTR_TY_UNKNOWN,	 // Unspecified
+		PTR_TY_NONNULL,	 // _Nonnull
+		PTR_TY_NULLABLE, // _Nullable
+	} nullability;
+} ptr_type_t;
 
 typedef struct IntegerType {
-	const size_t num_bits;
+	const int16_t num_bits;
 	const bool is_signed;
 	const bool is_soft;
 } int_type_t;
 
 typedef struct FloatType {
-	const size_t num_bits;
-
 	const enum {
 		FLOAT_TY_IEEE754,
 		FLOAT_TY_COMPLEX,
@@ -19,18 +28,9 @@ typedef struct FloatType {
 		FLOAT_TY_DECIMAL,
 	} kind;
 
+	const int16_t num_bits;
 	const bool is_soft;
 } float_type_t;
-
-typedef struct PtrType {
-	const struct Type *const pointee;
-
-	const enum {
-		PTR_TY_NULL_UNKNOWN,	// Unspecified
-		PTR_TY_NULL_NONNULL,	// _Nonnull
-		PTR_TY_NULL_NULLABLE, // _Nullable
-	} nullability;
-} ptr_type_t;
 
 typedef struct Type {
 	const char *const name;
@@ -54,7 +54,7 @@ typedef struct Type {
 	};
 } type_t;
 
-type_t type_dup_atomic(type_t *src);
+type_t type_dup_atomic(const type_t *src);
 
 extern const type_t void_type;
 
