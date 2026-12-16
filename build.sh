@@ -22,7 +22,7 @@ rm -rf build && mkdir build
 	src/ice.c \
 	src/compiler.c src/cli.c src/tuple.c \
 	src/cpp/feature_detection.c \
-	src/type.c src/arch/common.c \
+	src/type.c \
 	-o build/pccc
 
 ln -s pccc build/cc

@@ -1,10 +1,9 @@
 #include "ice.h"
 
+#define _GNU_SOURCE
+#include <errno.h>
 #include <stdio.h>
 #include <unistd.h>
-
-// NOTE: This is a nonstandard extension.
-extern const char *__progname;
 
 [[noreturn]]
 void report_ice(const char *const desc, const stage_t stage) {
@@ -29,6 +28,12 @@ void report_ice(const char *const desc, const stage_t stage) {
 			stage_name = "codegen";
 			break;
 	}
-	fprintf(stderr, "%s [%s]: ice: %s\n", __progname, stage_name, desc);
+	fprintf(
+			stderr,
+			"%s [%s]: ice: %s\n",
+			program_invocation_short_name,
+			stage_name,
+			desc
+	);
 	_exit(101);
 }

@@ -100,8 +100,12 @@ typedef void *__builtin_va_list;
 /* Intel apparently says not to use the hardware debugtrap "int1" instruction */
 #define __builtin_debugtrap() __asm__("int3")
 #define __builtin_trap() __asm__("ud2")
-#elif __aarch64__ || __arm__
+#elif __aarch64__
+#define __builtin_debugtrap() __asm__("brk #0xF000")
 #define __builtin_trap() __asm__("udf #0")
+#elif __arm__
+#define __builtin_debugtrap() __asm__("bkpt #0")
 #elif __riscv32__ || __riscv64__
+#define __builtin_debugtrap() __asm__("ebreak")
 #define __builtin_trap() __asm__("unimp")
 #endif

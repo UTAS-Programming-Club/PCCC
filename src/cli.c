@@ -2,6 +2,8 @@
 #include "ice.h"
 #include "tuple.h"
 
+#define _GNU_SOURCE
+#include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -18,9 +20,6 @@ typedef struct ErrInfo {
 	const char *const value;
 	const cli_errtype_t errcode;
 } cli_errinfo_t;
-
-// NOTE: This is a nonstandard extension.
-extern const char *__progname;
 
 static
 const char *cli_describe_err(const cli_errtype_t code) {
@@ -41,7 +40,12 @@ const char *cli_describe_err(const cli_errtype_t code) {
 static
 void cli_report_error(const cli_errinfo_t error, bool fatal) {
 	// TODO: Colours
-	fprintf(stderr, "%s: %s: ", __progname, fatal ? "fatal error" : "error");
+	fprintf(
+			stderr,
+			"%s: %s: ",
+			program_invocation_short_name,
+			fatal ? "fatal error" : "error"
+	);
 	fprintf(stderr, cli_describe_err(error.errcode), error.arg, error.value);
 	putc('\n', stderr);
 }
