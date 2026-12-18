@@ -1,0 +1,34 @@
+#import CC
+
+.Compiler = "$CC$"
+.CompilerOptions = " -c %1"    // in
+                 + " -o %2" // out
+								 + " -std=c23"
+								 + " -Wall"
+								 + " -Wextra"
+								 + " -Wpedantic"
+								 + " -Wmissing-field-initializers"
+
+.Linker = "$CC$"
+.LinkerOptions = "-o %2 -O3"
+               + " %1"
+							 + " -Wl,--version-script=scripts/libpcas.map"
+							 + " -Wl,--strip-all"
+
+.BaseIncludePaths = " -Iinclude/" // please change this sometime!
+.CompilerOptions  + .BaseIncludePaths
+
+ObjectList( 'Compiler' )
+{
+	.CompilerOutputPath   = "build/cache"
+	.CompilerInputPath    = "src"
+	.CompilerInputPattern = "*.c"
+}
+
+Executable( 'pcas' )
+{
+	.Libraries = { "Compiler" }
+	.LinkerOutput = "build/pcas"
+}
+
+Alias( 'all' ) { .Targets = { 'pcas' } }
