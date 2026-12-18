@@ -1,0 +1,60 @@
+#import CC
+
+.Compiler = "$CC$"
+.CompilerOptions = " -c %1"    // in
+                 + " -o %2" // out
+
+.Linker = "$CC$"
+.LinkerOptions = "-o %2 -O3"
+               + " %1"
+
+.BaseIncludePaths = " -Iinclude/"
+.CompilerOptions  + .BaseIncludePaths
+
+ObjectList( 'DocgenRelease' )
+{
+	.CompilerOutputPath   = "build/.cache/release"
+	.CompilerInputPath    = "src"
+	.CompilerInputPattern = "*.c"
+
+	.CompilerOptions + " -std=c23"
+								   + " -Wall"
+								   + " -Wextra"
+								   + " -Wpedantic"
+								   + " -Wmissing-field-initializers"
+									 + " -O3"
+
+	// optimisations will *not* be accepted if they are not benchmarked.
+	// optimisations must exist in our compiler, as well as GCC and Clang.
+}
+
+ObjectList( 'DocgenDebug' )
+{
+	.CompilerOutputPath   = "build/.cache/debug"
+	.CompilerInputPath    = "src"
+	.CompilerInputPattern = "*.c"
+
+	.CompilerOptions + " -std=c23"
+								   + " -Wall"
+								   + " -Wextra"
+								   + " -Wpedantic"
+								   + " -Wmissing-field-initializers"
+									 + " -D DEBUG"
+									 + " -g"
+									 + " -Og"
+}
+
+Executable( 'docgen-release' )
+{
+	.Libraries    = { "DocgenRelease" }
+	.LinkerOutput = "build/release/docgen"
+}
+
+Executable( 'docgen-debug' )
+{
+	.Libraries    = { "DocgenDebug" }
+	.LinkerOutput = "build/debug/docgen"
+}
+
+Alias( 'release' ) { .Targets = { 'docgen-release' } }
+Alias( 'debug' ) { .Targets = { 'docgen-debug' } }
